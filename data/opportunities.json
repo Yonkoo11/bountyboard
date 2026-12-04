@@ -1298,7 +1298,7 @@
     "notes": "Auto-discovered via hacklist on 2026-08-28. Score: 7/10.",
     "submission_url": "",
     "source": "hacklist",
-    "verification_status": "partially_verified",
+    "verification_status": "stale",
     "verified_at": null,
     "last_checked_at": "2026-12-04",
     "application_status": "unknown",
