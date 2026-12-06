@@ -4288,5 +4288,57 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "conditional"
+  },
+  {
+    "source": "devpost",
+    "url": "https://global-fintech-2026.devpost.com/",
+    "name": "Global FinTech Innovation Challenge 2026",
+    "description": "{'id': 23, 'name': 'Beginner Friendly'} {'id': 3, 'name': 'Fintech'} {'id': 6, 'name': 'Machine Learning/AI'}",
+    "deadline": "2026-12-27",
+    "prize_usd": 0,
+    "prize_note": "",
+    "theme_fit": 2,
+    "category": "hackathon",
+    "scout_date": "2026-12-06",
+    "last_checked_at": "2026-12-06",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-c70f1c51f530",
+    "availability_state": "unknown",
+    "research_reasons": [
+      "eligibility",
+      "participation format"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
+  },
+  {
+    "source": "devpost",
+    "url": "https://meltdown-hacks.devpost.com/",
+    "name": "Meltdown Hacks",
+    "description": "{'id': 23, 'name': 'Beginner Friendly'} {'id': 4, 'name': 'Gaming'} {'id': 22, 'name': 'Open Ended'}",
+    "deadline": "2026-12-16",
+    "prize_usd": 0,
+    "prize_note": "",
+    "theme_fit": 0,
+    "category": "hackathon",
+    "scout_date": "2026-12-06",
+    "last_checked_at": "2026-12-06",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-b55d2cd427eb",
+    "availability_state": "unknown",
+    "research_reasons": [
+      "eligibility",
+      "participation format"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
   }
 ]
