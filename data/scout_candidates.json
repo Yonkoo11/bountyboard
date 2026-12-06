@@ -4340,5 +4340,31 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "conditional"
+  },
+  {
+    "source": "devpost",
+    "url": "https://hackrift-2026-online.devpost.com/",
+    "name": "HackRift 2026",
+    "description": "{'id': 6, 'name': 'Machine Learning/AI'} {'id': 13, 'name': 'Social Good'}",
+    "deadline": "2026-12-09",
+    "prize_usd": 1750,
+    "prize_note": "$1,750",
+    "theme_fit": 2,
+    "category": "hackathon",
+    "scout_date": "2026-12-06",
+    "last_checked_at": "2026-12-06",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-f6e5313b3f93",
+    "availability_state": "unknown",
+    "research_reasons": [
+      "eligibility",
+      "participation format"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
   }
 ]
