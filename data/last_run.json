@@ -1,5 +1,5 @@
 {
-  "completed_at": "2026-12-06T22:48:22+00:00",
+  "completed_at": "2026-12-07T08:16:44+00:00",
   "source_counts": {
     "ethglobal": 0,
     "devpost": 95,
@@ -17,9 +17,9 @@
   ],
   "stats": {
     "new_review": 0,
-    "candidate": 1,
+    "candidate": 2,
     "skipped": 0,
-    "already_seen": 100,
+    "already_seen": 99,
     "past": 0
   },
   "degraded_sources": [
