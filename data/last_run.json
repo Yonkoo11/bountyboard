@@ -1,9 +1,9 @@
 {
-  "completed_at": "2026-12-07T08:16:44+00:00",
+  "completed_at": "2026-12-07T21:58:34+00:00",
   "source_counts": {
     "ethglobal": 0,
-    "devpost": 95,
-    "devfolio": 6,
+    "devpost": 97,
+    "devfolio": 7,
     "mlh": 0,
     "lablab": 0,
     "hacklist": 0,
@@ -17,7 +17,7 @@
   ],
   "stats": {
     "new_review": 0,
-    "candidate": 2,
+    "candidate": 5,
     "skipped": 0,
     "already_seen": 99,
     "past": 0
