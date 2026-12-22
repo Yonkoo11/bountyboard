@@ -4272,5 +4272,31 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "conditional"
+  },
+  {
+    "source": "devpost",
+    "url": "https://sourcehacksv2.devpost.com/",
+    "name": "SourceHacks V2",
+    "description": "{'id': 23, 'name': 'Beginner Friendly'} {'id': 19, 'name': 'Education'} {'id': 13, 'name': 'Social Good'}",
+    "deadline": "2027-04-10",
+    "prize_usd": 100,
+    "prize_note": "$100",
+    "theme_fit": 0,
+    "category": "hackathon",
+    "scout_date": "2026-12-22",
+    "last_checked_at": "2026-12-22",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-f8340f97befd",
+    "availability_state": "unknown",
+    "research_reasons": [
+      "eligibility",
+      "participation format"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
   }
 ]
