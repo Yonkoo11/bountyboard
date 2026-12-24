@@ -3058,5 +3058,31 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "conditional"
+  },
+  {
+    "source": "devpost",
+    "url": "https://playzy-games-hackathon.devpost.com/",
+    "name": "Playzy Games Hackathon",
+    "description": "{'id': 23, 'name': 'Beginner Friendly'} {'id': 4, 'name': 'Gaming'} {'id': 25, 'name': 'Web'}",
+    "deadline": "2027-02-04",
+    "prize_usd": 0,
+    "prize_note": "",
+    "theme_fit": 0,
+    "category": "hackathon",
+    "scout_date": "2026-12-24",
+    "last_checked_at": "2026-12-24",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-b0e04ce5c6c9",
+    "availability_state": "unknown",
+    "research_reasons": [
+      "eligibility",
+      "participation format"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
   }
 ]

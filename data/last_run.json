@@ -1,5 +1,5 @@
 {
-  "completed_at": "2026-12-24T11:30:46+00:00",
+  "completed_at": "2026-12-24T18:46:09+00:00",
   "source_counts": {
     "ethglobal": 27,
     "devpost": 86,
@@ -13,13 +13,14 @@
   },
   "source_errors": [
     "devfolio: 1 request failure(s)",
+    "lablab: 1 request failure(s)",
     "solana: 1 request failure(s)"
   ],
   "stats": {
     "new_review": 0,
-    "candidate": 0,
+    "candidate": 1,
     "skipped": 0,
-    "already_seen": 95,
+    "already_seen": 94,
     "past": 18
   },
   "degraded_sources": [
