@@ -1,9 +1,9 @@
 {
-  "completed_at": "2026-12-24T18:46:09+00:00",
+  "completed_at": "2026-12-25T00:17:03+00:00",
   "source_counts": {
     "ethglobal": 27,
-    "devpost": 86,
-    "devfolio": 0,
+    "devpost": 87,
+    "devfolio": 4,
     "mlh": 0,
     "lablab": 0,
     "hacklist": 0,
@@ -12,19 +12,16 @@
     "exa": 0
   },
   "source_errors": [
-    "devfolio: 1 request failure(s)",
-    "lablab: 1 request failure(s)",
     "solana: 1 request failure(s)"
   ],
   "stats": {
     "new_review": 0,
-    "candidate": 1,
+    "candidate": 3,
     "skipped": 0,
-    "already_seen": 94,
-    "past": 18
+    "already_seen": 96,
+    "past": 19
   },
   "degraded_sources": [
-    "devfolio",
     "exa",
     "hacklist",
     "lablab",
