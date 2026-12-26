@@ -2976,5 +2976,33 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "conditional"
+  },
+  {
+    "source": "devfolio",
+    "url": "https://uec-buildfest.devfolio.co/",
+    "name": "UEC BuildFest Hackathon 2027",
+    "description": "UEC BuildFest Hackathon 2027 Hackathon Theme No Restrictions Online Open Live Apply now",
+    "deadline": null,
+    "start_date": null,
+    "format": "online",
+    "prize_usd": 0,
+    "prize_note": "",
+    "theme_fit": 1,
+    "category": "hackathon",
+    "scout_date": "2026-12-26",
+    "last_checked_at": "2026-12-26",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-6258eb782f78",
+    "availability_state": "available",
+    "research_reasons": [
+      "deadline",
+      "eligibility"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "yes"
   }
 ]
