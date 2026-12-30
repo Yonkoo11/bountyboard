@@ -2638,5 +2638,31 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "conditional"
+  },
+  {
+    "source": "devpost",
+    "url": "https://marina-stem-winter-2027.devpost.com/",
+    "name": "Marina Winter STEM Challenge 2027",
+    "description": "{'id': 23, 'name': 'Beginner Friendly'} {'id': 18, 'name': 'Design'} {'id': 22, 'name': 'Open Ended'}",
+    "deadline": "2027-03-20",
+    "prize_usd": 25,
+    "prize_note": "$25",
+    "theme_fit": 0,
+    "category": "hackathon",
+    "scout_date": "2026-12-30",
+    "last_checked_at": "2026-12-30",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-e240f8be0eeb",
+    "availability_state": "unknown",
+    "research_reasons": [
+      "eligibility",
+      "participation format"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
   }
 ]
