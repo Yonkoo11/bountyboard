@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Replace __HOME__ with your home folder before installing. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -7,10 +8,10 @@
     <key>ProgramArguments</key>
     <array>
         <string>/opt/homebrew/bin/python3</string>
-        <string>/Users/yonko/bountyboard/scripts/exa_daily.py</string>
+        <string>__HOME__/bountyboard/scripts/exa_daily.py</string>
     </array>
     <key>WorkingDirectory</key>
-    <string>/Users/yonko/bountyboard</string>
+    <string>__HOME__/bountyboard</string>
     <key>StartCalendarInterval</key>
     <dict>
         <key>Hour</key>
@@ -19,15 +20,15 @@
         <integer>0</integer>
     </dict>
     <key>StandardOutPath</key>
-    <string>/Users/yonko/bountyboard/logs/exa_daily_launchd.log</string>
+    <string>__HOME__/bountyboard/logs/exa_daily_launchd.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/yonko/bountyboard/logs/exa_daily_launchd_err.log</string>
+    <string>__HOME__/bountyboard/logs/exa_daily_launchd_err.log</string>
     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
         <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
         <key>HOME</key>
-        <string>/Users/yonko</string>
+        <string>__HOME__</string>
     </dict>
 </dict>
 </plist>

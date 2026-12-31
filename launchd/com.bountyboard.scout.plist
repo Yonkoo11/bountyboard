@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Replace __HOME__ with your home folder before installing. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -7,10 +8,10 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/yonko/bountyboard/scripts/scout_pipeline.sh</string>
+        <string>__HOME__/bountyboard/scripts/scout_pipeline.sh</string>
     </array>
     <key>WorkingDirectory</key>
-    <string>/Users/yonko/bountyboard</string>
+    <string>__HOME__/bountyboard</string>
     <key>StartCalendarInterval</key>
     <dict>
         <key>Weekday</key>
@@ -21,15 +22,15 @@
         <integer>0</integer>
     </dict>
     <key>StandardOutPath</key>
-    <string>/Users/yonko/bountyboard/logs/scout_launchd.log</string>
+    <string>__HOME__/bountyboard/logs/scout_launchd.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/yonko/bountyboard/logs/scout_launchd_err.log</string>
+    <string>__HOME__/bountyboard/logs/scout_launchd_err.log</string>
     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
         <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
         <key>HOME</key>
-        <string>/Users/yonko</string>
+        <string>__HOME__</string>
     </dict>
 </dict>
 </plist>

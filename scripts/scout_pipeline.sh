@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-REPO="/Users/yonko/bountyboard"
+REPO="$HOME/bountyboard"
 PYTHON="/opt/homebrew/bin/python3"
 cd "$REPO"
 
