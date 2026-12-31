@@ -2,7 +2,6 @@
 
 # BountyBoard
 
-[![refresh](https://github.com/Yonkoo11/bountyboard/actions/workflows/daily-refresh.yml/badge.svg)](https://github.com/Yonkoo11/bountyboard/actions/workflows/daily-refresh.yml)
 [![quality](https://github.com/Yonkoo11/bountyboard/actions/workflows/quality.yml/badge.svg)](https://github.com/Yonkoo11/bountyboard/actions/workflows/quality.yml)
 [![live](https://img.shields.io/badge/live-yonkoo11.github.io%2Fbountyboard-3fb950)](https://yonkoo11.github.io/bountyboard/)
 
@@ -106,9 +105,9 @@ Broad coverage and truthful uncertainty are both required:
 |---|---|
 | **Broad discovery** | Real. The 2026-09-23 refresh lists 207 leads on the radar, 206 with a source link, 83 with a known deadline, 43 archived. |
 | **Verification** | Measured negative. 0 of those 207 leads are currently marked verified; all 207 need research. Discovery is running, verification is not keeping up. |
-| **Scheduled refresh** | Measured negative. Every scheduled refresh from at least 2026-09-13 to 2026-09-23 failed on two date-dependent tests, so the live page went about 22 days without updating. Fixed 2026-09-24; the refresh badge above is the live status. |
+| **Scheduled refresh** | Measured negative. Every scheduled refresh from at least 2026-09-13 to 2026-09-23 failed on two date-dependent tests, so the live page went about 22 days without updating. Fixed 2026-09-24. From 2026-10-10 to 2026-12-31 the page kept updating, but all 228 refreshes missed HackList after it changed its layout. A run can now be green while a source is down, so the live status is the outage issue described below, not a badge. |
 | **Reported pools** | Advertised totals only, never expected earnings. The 2026-09-23 refresh summed to $37.5B because the prize reader took the "m" in "$37,500 milestone" (ARC Prize) as millions; fixed 2026-09-24 with a regression test. Scraped figures are still unchecked. |
-| **Freshness alarm** | Real. An hourly workflow fails when the last successful refresh is more than 8 hours old. It is how the outage above was noticed. |
+| **Outage alarm** | One open issue, "BountyBoard: the radar needs attention", means something is broken: a refresh crashed, a required source has been down for a day, or nothing has refreshed for 30 hours. It closes after the next healthy refresh. Shorter gaps are recorded in `data/coverage_state.json` without an alert. |
 | Eligibility for any specific person | Not claimed. The profile has unconfirmed fields (country, student status, age band). |
 
 ## Project layout
@@ -120,6 +119,8 @@ scripts/
   generate_site.py      # renders docs/index.html
   verify_data.py        # checks stored entries and source URLs
   check_freshness.py    # fails when the last refresh is too old
+  data_quality_gate.py  # judges source coverage: ok, watching or alert
+  incident.py           # keeps one issue open while the radar is broken
   deadline_digest.py    # daily deadline alerts
 opportunity_quality.py  # verification, completeness and ranking rules
 db.py                   # SQLite data layer
@@ -127,6 +128,6 @@ data/
   opportunities.json    # curated, committed dataset
   scout_candidates.json # lower-confidence leads kept on the radar
 docs/                   # the published site (GitHub Pages)
-tests/                  # 64 unit tests, run on every refresh and push
+tests/                  # 78 unit tests, run on every refresh and push
 .github/workflows/      # 4-hourly refresh, hourly freshness watch, deadline alerts, quality
 ```

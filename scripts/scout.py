@@ -585,24 +585,72 @@ def _usd_amount(raw: str) -> int:
     return int(amount)
 
 
-def fetch_hacklist() -> list[dict]:
-    """Use HackList as a discovery cross-check, never as canonical evidence.
+def _hacklist_records(html: str) -> list[dict]:
+    """Return the hackathon records embedded in HackList's Next.js page data.
 
-    HackList server-renders one article per curated opportunity and links its
-    Apply action to the organizer/platform page. We retain that canonical URL
-    while keeping the record unverified until BountyBoard checks the source.
+    Since the October 2026 redesign the visible cards link to HackList's own
+    detail pages; the organizer URL exists only in this embedded data.
     """
-    log.info("Fetching HackList cross-check feed...")
-    resp = _fetch("https://hacklist-omega.vercel.app/")
-    if not resp:
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', html)
+    try:
+        payload = "".join(json.loads(f'"{chunk}"') for chunk in chunks)
+    except json.JSONDecodeError:
         return []
+    decoder = json.JSONDecoder()
+    records: list[dict] = []
+    for match in re.finditer(r'\{"key":"hackathons:', payload):
+        try:
+            record, _ = decoder.raw_decode(payload, match.start())
+        except json.JSONDecodeError:
+            continue
+        records.append(record)
+    return records
+
+
+def _hacklist_item(record: dict) -> Optional[dict]:
+    """Convert one embedded record to an unverified lead, or None to skip it."""
+    name = str(record.get("title") or "").strip()
+    url = str(record.get("applyUrl") or "").strip()
+    if not name or not url.startswith(("https://", "http://")):
+        return None
+    raw_format = str(record.get("format") or "").lower()
+    if "hybrid" in raw_format:
+        format_label = "hybrid"
+    elif re.search(r"online|virtual|remote", raw_format):
+        format_label = "online"
+    elif re.search(r"in-person|in person|offline", raw_format):
+        # The profile is remote-only, as for Devfolio, MLH and lablab.
+        return None
+    else:
+        format_label = ""
+    deadline = str(record.get("deadline") or "")[:10]
+    prize_label = str(record.get("amount") or "").replace("$$", "$").strip()
+    # "Not published (1st edition awarded $400,000)" is not a current prize.
+    unstated = re.match(r"(?:not|no)\b", prize_label, re.IGNORECASE)
+    organizer = str(record.get("organizer") or "").strip()
+    return {
+        "source": "hacklist",
+        "url": url,
+        "name": name,
+        "description": str(record.get("description") or "").strip(),
+        "deadline": deadline if re.fullmatch(r"\d{4}-\d{2}-\d{2}", deadline) else None,
+        "prize_usd": 0 if unstated else _usd_amount(prize_label),
+        "prize_note": prize_label,
+        "format": format_label,
+        # Internal-only aliases improve cross-platform entity resolution.
+        "_name_aliases": [f"{organizer} {name}"] if organizer else [],
+    }
+
+
+def _hacklist_articles(html: str) -> list[dict]:
+    """Read the pre-October 2026 layout: one article per opportunity."""
     try:
         from bs4 import BeautifulSoup  # type: ignore[import-untyped]
     except ImportError:
         log.warning("beautifulsoup4 not installed — skipping HackList")
         return []
 
-    soup = BeautifulSoup(resp.text, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")
     results: list[dict] = []
     seen: set[str] = set()
     for article in soup.find_all("article"):
@@ -650,6 +698,31 @@ def fetch_hacklist() -> list[dict]:
             "_name_aliases": [f"{organizer} {name}"] if organizer else [],
         })
 
+    return results
+
+
+def fetch_hacklist() -> list[dict]:
+    """Use HackList as a discovery cross-check, never as canonical evidence.
+
+    We retain the organizer's Apply URL while keeping the record unverified
+    until BountyBoard checks that source. Grants, programs and bounties on the
+    same page are left out: this feed is a hackathon cross-check.
+    """
+    log.info("Fetching HackList cross-check feed...")
+    resp = _fetch("https://hacklist.io/")
+    if not resp:
+        return []
+    results: list[dict] = []
+    seen: set[str] = set()
+    for record in _hacklist_records(resp.text):
+        item = _hacklist_item(record)
+        if item and item["url"] not in seen:
+            seen.add(item["url"])
+            results.append(item)
+    if not results:
+        results = _hacklist_articles(resp.text)
+    if not results:
+        log.warning("HackList answered but no hackathon was readable; its page layout may have changed")
     log.info(f"HackList: {len(results)} entries")
     return results
 

@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +22,27 @@ def devpost_item(name, url, dates="Aug 1 - Aug 17, 2026"):
         "prize_amount": 5000,
         "submission_period_dates": dates,
     }
+
+
+def hacklist_page(*records):
+    """Build a page the way HackList serves it since its October 2026 redesign."""
+    payload = "[" + ",".join(json.dumps(r, separators=(",", ":")) for r in records) + "]"
+    half = len(payload) // 2
+    pushes = "".join(
+        f"<script>self.__next_f.push([1,{json.dumps(part)}])</script>"
+        for part in (payload[:half], payload[half:])
+    )
+    return f'<html><a href="/hackathon/abc">Card</a>{pushes}</html>'
+
+
+def hacklist_record(kind="hackathons", **changes):
+    record = {
+        "key": f"{kind}:1", "type": kind, "title": "Agent Hack", "organizer": "Org",
+        "description": 'Build "useful" agents.', "amount": "$$12,500", "amountValue": 12500,
+        "deadline": "2099-01-10", "format": "Online", "applyUrl": "https://organizer.example/hack",
+    }
+    record.update(changes)
+    return record
 
 
 class ScoutTests(unittest.TestCase):
@@ -169,6 +191,43 @@ class ScoutTests(unittest.TestCase):
         with patch.object(scout, "_fetch", return_value=FakeResponse(text=html)):
             rows = scout.fetch_hacklist()
         self.assertEqual([row["name"] for row in rows], ["First"])
+
+    def read_hacklist(self, *records):
+        with patch.object(scout, "_fetch", return_value=FakeResponse(text=hacklist_page(*records))):
+            return scout.fetch_hacklist()
+
+    def test_hacklist_reads_the_embedded_data_of_the_new_layout(self):
+        rows = self.read_hacklist(hacklist_record())
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["url"], "https://organizer.example/hack")
+        self.assertEqual(rows[0]["description"], 'Build "useful" agents.')
+        self.assertEqual(rows[0]["deadline"], "2099-01-10")
+        self.assertEqual((rows[0]["prize_usd"], rows[0]["prize_note"]), (12_500, "$12,500"))
+        self.assertEqual(rows[0]["_name_aliases"], ["Org Agent Hack"])
+
+    def test_hacklist_skips_other_types_offline_events_and_unsafe_links(self):
+        rows = self.read_hacklist(
+            hacklist_record("grants", applyUrl="https://a.example"),
+            hacklist_record(format="In-Person", applyUrl="https://b.example"),
+            hacklist_record(applyUrl="javascript:alert(1)"),
+            hacklist_record(format="Hybrid (Utrecht + Online)", applyUrl="https://c.example"),
+            hacklist_record(title="Copy", applyUrl="https://c.example"),
+        )
+        self.assertEqual([(row["url"], row["format"]) for row in rows], [("https://c.example", "hybrid")])
+
+    def test_hacklist_does_not_invent_prizes_or_deadlines(self):
+        rows = self.read_hacklist(
+            hacklist_record(amount="Leaderboard (prizes announced Jan 2027)", amountValue=2027, deadline=None),
+            hacklist_record(amount="Not published (1st edition awarded $400,000)", applyUrl="https://b.example"),
+        )
+        self.assertEqual([row["prize_usd"] for row in rows], [0, 0])
+        self.assertIsNone(rows[0]["deadline"])
+
+    def test_hacklist_says_so_when_the_layout_is_unreadable(self):
+        with patch.object(scout, "_fetch", return_value=FakeResponse(text="<html>new again</html>")):
+            with self.assertLogs("scout", "WARNING") as logs:
+                self.assertEqual(scout.fetch_hacklist(), [])
+        self.assertIn("layout may have changed", logs.output[0])
 
     def test_usd_amount_handles_compact_and_non_cash_labels(self):
         self.assertEqual(scout._usd_amount("$2M total"), 2_000_000)

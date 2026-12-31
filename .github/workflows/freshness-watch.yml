@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: bountyboard-freshness-watch
@@ -22,5 +23,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Fail if the radar has not refreshed
-        run: python3 scripts/check_freshness.py --max-age-hours 8
+      - name: Check when the radar last refreshed
+        # GitHub starts the 4-hourly refresh about every 9 hours in practice;
+        # the longest healthy gap from October to December 2026 was 27.5 hours.
+        id: freshness
+        continue-on-error: true
+        run: python3 scripts/check_freshness.py --max-age-hours 30
+      - name: Open the outage issue if nothing has refreshed
+        if: steps.freshness.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/incident.py --state stale

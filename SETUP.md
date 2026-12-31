@@ -145,6 +145,7 @@ Each event gets 3 reminders: 7 days, 3 days, and 1 day before deadline.
 | `data/audit.jsonl` | Audit log of every field change |
 | `data/scout_candidates.json` | Plausible leads pending source-level review |
 | `data/source_health.json` | Rolling per-source result counts used for anomaly detection |
+| `data/coverage_state.json` | When each currently broken source first failed; empty when all is well |
 | `data/last_run.json` | Evidence from the latest completed discovery scan |
 | `logs/` | Cron logs per run |
 

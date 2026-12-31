@@ -1,6 +1,7 @@
 import unittest
+from datetime import datetime, timedelta, timezone
 
-from scripts.data_quality_gate import evaluate
+from scripts.data_quality_gate import decide, evaluate, findings
 
 
 class DataQualityGateTests(unittest.TestCase):
@@ -68,6 +69,31 @@ class DataQualityGateTests(unittest.TestCase):
         failures, warnings = evaluate(manifest, {})
         self.assertEqual(failures, [])
         self.assertIn("source error: gitcoin: 4 request failure(s)", warnings)
+
+    NOW = datetime(2026, 1, 2, tzinfo=timezone.utc)
+
+    def decide_with(self, hours_broken=None, **counts):
+        manifest = self.healthy_manifest()
+        manifest["source_counts"].update(counts)
+        since = {}
+        if hours_broken is not None:
+            since = {source: (self.NOW - timedelta(hours=hours_broken)).isoformat() for source in counts}
+        return decide(findings(manifest, {}), since, self.NOW)
+
+    def test_healthy_scan_is_ok_and_forgets_old_trouble(self):
+        self.assertEqual(self.decide_with(hours_broken=90, solana=0), ("ok", {}))
+
+    def test_one_source_down_is_watched_first_and_alerts_after_a_day(self):
+        self.assertEqual(self.decide_with(hacklist=0), ("watching", {"hacklist": self.NOW.isoformat()}))
+        self.assertEqual(self.decide_with(hours_broken=23, hacklist=0)[0], "watching")
+        self.assertEqual(self.decide_with(hours_broken=24, hacklist=0)[0], "alert")
+
+    def test_both_core_sources_down_alerts_at_once(self):
+        self.assertEqual(self.decide_with(ethglobal=0, devpost=0)[0], "alert")
+
+    def test_nearly_empty_scan_alerts_at_once(self):
+        found = findings({"source_counts": {"ethglobal": 1, "devpost": 1, "devfolio": 1, "hacklist": 1}}, {})
+        self.assertEqual(decide(found, {}, self.NOW)[0], "alert")
 
 
 if __name__ == "__main__":
