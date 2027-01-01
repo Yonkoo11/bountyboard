@@ -3854,5 +3854,60 @@
     "reviewed_at": null,
     "decision_note": "",
     "profile_match": "yes"
+  },
+  {
+    "source": "devfolio",
+    "url": "https://coderave-2.devfolio.co/",
+    "name": "CODERAVE 2.0",
+    "description": "CODERAVE 2.0 Hackathon Theme No Restrictions Online Open Starts 13/02/27 Apply now",
+    "deadline": null,
+    "start_date": "2027-02-13",
+    "format": "online",
+    "prize_usd": 0,
+    "prize_note": "",
+    "theme_fit": 1,
+    "category": "hackathon",
+    "scout_date": "2027-01-01",
+    "last_checked_at": "2027-01-01",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-1691498e97f0",
+    "availability_state": "available",
+    "research_reasons": [
+      "deadline",
+      "eligibility"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "yes"
+  },
+  {
+    "source": "hacklist",
+    "url": "https://forms.gle/gqpuhsQB2zLU67A39",
+    "name": "X Layer Post-Quantum Ecosystem Hackathon",
+    "description": "Online hackathon co-hosted by X Layer and Pump.fun for developers to build products on X Layer mainnet using post-quantum capabilities. Open to individuals and teams who are at least 18 or the age of majority; projects must include a working build on mainnet. Restricted persons under X Layer Terms of Service are ineligible.",
+    "deadline": "2027-01-06",
+    "prize_usd": 100000,
+    "prize_note": "$100,000 USDT",
+    "format": "online",
+    "theme_fit": 4,
+    "category": "hackathon",
+    "scout_date": "2027-01-01",
+    "last_checked_at": "2027-01-01",
+    "verification_status": "unverified",
+    "application_status": "unknown",
+    "award_type": "unknown",
+    "candidate_id": "lead-97a3e2d78207",
+    "availability_state": "available",
+    "research_reasons": [
+      "eligibility",
+      "age"
+    ],
+    "review_status": "pending",
+    "reviewed_at": null,
+    "decision_note": "",
+    "profile_match": "conditional"
   }
 ]
